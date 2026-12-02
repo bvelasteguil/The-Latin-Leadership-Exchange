@@ -3,39 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A gathering to help Latino professionals connect, share experience and explore routes into leadership.">
-  <title>The Event | The Latin Leadership Exchange</title>
+  <meta name="description" content="The inaugural event, to be held at Westminster, convening professionals, employers and institutions on progression in the corporate world.">
+  <title>The Event | Latin Americans Westminster</title>
   <style>
     :root { --ink:#10172d; --muted:#535c70; --paper:#ffffff; --green:#101b3b; --lime:#ffffff; --coral:#123f9c; --line:#d9deea; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
+    b, strong { font-weight:400; }
     body { margin:0; color:var(--ink); background:var(--paper); font-family:"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; line-height:1.6; }
     a { color:inherit; }
     .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
     header { padding:22px 0; border-bottom:1px solid var(--line); }
     .nav { display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.015em; text-decoration:none; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:400; letter-spacing:.015em; text-decoration:none; }
     .mark { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--coral); border-radius:50%; color:var(--coral); background:transparent; font-size:19px; font-style:italic; }
-    nav { display:flex; align-items:center; gap:26px; font-family:Arial, sans-serif; font-size:12px; letter-spacing:.04em; font-weight:600; }
+    nav { display:flex; align-items:center; gap:26px; font-family:"Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; font-size:12px; letter-spacing:.04em; font-weight:400; }
     nav a { text-decoration:none; }
+    nav a.button { font-weight:400; }
     nav a[aria-current="page"]:not(.button) { color:var(--coral); }
-    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border:1px solid var(--coral); border-radius:2px; color:white; background:var(--coral); text-decoration:none; font-family:Arial, sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border:1px solid var(--coral); border-radius:2px; color:white; background:var(--coral); text-decoration:none; font-family:"Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:400; }
     .button:hover { background:#0c2e74; }
     .hero { position:relative; padding:84px 0 92px; overflow:hidden; background:linear-gradient(115deg,#fff 20%,#f2f5fb 49%,#fff 76%); background-size:220% 220%; animation:fieldDrift 14s ease-in-out infinite alternate; }
     .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:56px; }
-    .eyebrow { display:inline-block; color:var(--coral); text-transform:uppercase; letter-spacing:.17em; font-family:Arial, sans-serif; font-size:10px; font-weight:700; }
+    .eyebrow { display:inline-block; color:var(--coral); text-transform:uppercase; letter-spacing:.17em; font-family:"Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; font-size:10px; font-weight:400; }
     h1 { max-width:720px; margin:22px 0; font-size:clamp(52px, 7vw, 88px); line-height:.98; letter-spacing:-.045em; font-weight:400; }
     h1 span { color:var(--coral); font-style:italic; }
     .intro { max-width:580px; color:var(--muted); font-size:19px; }
     .actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-top:30px; }
-    .text-link { font-size:14px; font-weight:750; text-underline-offset:4px; }
+    .text-link { font-size:14px; font-weight:400; text-underline-offset:4px; }
     .art { position:relative; display:grid; place-items:center; min-height:390px; }
     .disc { position:absolute; width:min(350px, 75vw); aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,#c29a4d,#80601f 65%,#d8b968); box-shadow:0 25px 80px #15264b20; }
     .disc:before, .disc:after { content:""; position:absolute; border-radius:50%; }
     .disc:before { inset:34px; border:1px solid rgba(255,255,255,.8); }
     .disc:after { inset:74px; background:var(--coral); }
     .art-note { z-index:1; width:172px; height:172px; display:grid; place-items:center; padding:20px; border:2px solid white; border-radius:50%; background:white; color:var(--green); text-align:center; font-size:21px; font-weight:400; font-style:italic; line-height:1.1; transform:rotate(-8deg); box-shadow:0 12px 36px #101b3b28; }
-    .orbit { position:absolute; z-index:2; right:4%; bottom:8%; padding:14px 17px; border:1px solid var(--line); background:var(--paper); font-size:12px; letter-spacing:.04em; font-weight:600; transform:rotate(2deg); }
+    .orbit { position:absolute; z-index:2; right:4%; bottom:8%; padding:14px 17px; border:1px solid var(--line); background:var(--paper); font-size:12px; letter-spacing:.04em; font-weight:400; transform:rotate(2deg); }
     .notice { padding:15px 18px; border-left:3px solid var(--coral); background:#fff4ec; color:#5e433c; font-size:13px; }
     .section { padding:76px 0; }
     .section.alt { position:relative; overflow:hidden; background:var(--green); color:#fff; }
@@ -48,7 +50,7 @@
     .card { position:relative; overflow:hidden; padding:25px; border:1px solid #ffffff66; background:#fff; color:var(--ink); }
     .card::after { content:""; position:absolute; inset:0 auto 0 -75%; width:55%; background:linear-gradient(100deg,transparent,#2857d916,transparent); transform:skewX(-15deg); transition:left .65s ease; pointer-events:none; }
     .card:hover::after { left:130%; }
-    .num { color:var(--coral); font-family:Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:.13em; }
+    .num { color:var(--coral); font-family:"Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; font-size:10px; font-weight:400; letter-spacing:.13em; }
     .card h3 { margin:13px 0 8px; font-size:22px; letter-spacing:-.02em; font-weight:400; }
     .card p { margin:0; color:var(--muted); font-size:15px; }
     .event-box { position:relative; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; padding:42px; border:1px solid var(--coral); background:linear-gradient(115deg,#123f9c,#15264b 48%,#123f9c); background-size:220% 220%; color:#fff; animation:fieldDrift 12s ease-in-out infinite alternate; }
@@ -56,7 +58,7 @@
     .event-box p { color:#fff0f2; }
     .event-box .eyebrow { color:#fff; }
     .details { display:grid; gap:14px; padding:22px; border:1px solid #ffffff30; }
-    .detail { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid #ffffff2b; padding-bottom:12px; font-family:Arial, sans-serif; font-size:12px; }
+    .detail { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid #ffffff2b; padding-bottom:12px; font-family:"Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; font-size:12px; }
     .detail:last-child { border:0; padding:0; }
     .detail span:first-child { color:#ffe0e5; }
     .detail strong { text-align:right; }
@@ -125,7 +127,7 @@
     .event-hero .intro { color:#e2e8f2; }
     .event-meta { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; border-top:1px solid #ffffff50; }
     .event-meta div { padding:15px 0; border-bottom:1px solid #ffffff36; }
-    .event-meta span { display:block; color:#d7b76a; font:700 10px Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    .event-meta span { display:block; color:#d7b76a; font:700 10px "Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; letter-spacing:.14em; text-transform:uppercase; }
     .event-meta strong { display:block; margin-top:4px; font-size:16px; font-weight:400; }
     .event-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:60px; align-items:start; }
     .event-copy { padding-top:12px; }
@@ -133,14 +135,14 @@
     .event-copy > p { max-width:690px; color:var(--muted); font-size:17px; }
     .event-benefits { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:38px; }
     .event-benefit { padding-top:17px; border-top:1px solid var(--line); }
-    .event-benefit b { color:var(--coral); font:700 10px Arial,sans-serif; letter-spacing:.14em; }
+    .event-benefit b { color:var(--coral); font:700 10px "Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; letter-spacing:.14em; }
     .event-benefit h3 { margin:9px 0 5px; font-size:21px; font-weight:400; }
     .event-benefit p { margin:0; color:var(--muted); font-size:14px; }
     .ticket-panel { position:sticky; top:24px; padding:27px; border:1px solid var(--line); background:#f4f6fa; box-shadow:0 18px 55px #101b3b12; }
     .ticket-panel .eyebrow { color:var(--coral); }
     .ticket-panel h2 { margin:10px 0 3px; font-size:29px; font-weight:400; }
     .ticket-panel .price { margin:15px 0; padding:17px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:30px; }
-    .ticket-panel .price small { display:block; color:var(--muted); font:12px Arial,sans-serif; }
+    .ticket-panel .price small { display:block; color:var(--muted); font:12px "Gill Sans", "Gill Sans MT", "Segoe UI", sans-serif; }
     .ticket-panel p { color:var(--muted); font-size:13px; }
     .ticket-panel .button { width:100%; margin:7px 0; text-align:center; }
     .ticket-panel .button:disabled { background:#69748a; border-color:#69748a; cursor:not-allowed; box-shadow:none; opacity:1; }
@@ -204,11 +206,11 @@
       .menu-btn i { display:block; height:1px; background:var(--green); transition:transform .3s ease; }
       header.open .menu-btn i:first-child { transform:translateY(3.5px) rotate(45deg); }
       header.open .menu-btn i:last-child { transform:translateY(-3.5px) rotate(-45deg); }
-      nav#site-nav { position:absolute; left:0; right:0; top:100%; display:flex; flex-direction:column; align-items:stretch; gap:0; width:auto; padding:4px 22px 16px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 26px 40px #101b3b14; font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; font-size:23px; letter-spacing:-.01em; font-weight:400; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+      nav#site-nav { position:absolute; left:auto; right:0; top:100%; display:flex; flex-direction:column; align-items:stretch; gap:0; width:88%; min-width:240px; padding:4px 24px 16px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 14px 24px #101b3b0d; font-family:"Gill Sans","Gill Sans MT","Segoe UI",sans-serif; font-size:14px; letter-spacing:.04em; font-weight:400; opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .25s ease, transform .25s ease, visibility 0s .25s; }
       header.open nav#site-nav { opacity:1; visibility:visible; transform:none; transition:opacity .25s ease, transform .25s ease, visibility 0s; }
-      nav#site-nav a { display:flex; align-items:center; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line); text-decoration:none; }
+      nav#site-nav a { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); text-decoration:none; }
       nav#site-nav a::after { display:none; }
-      nav#site-nav a[aria-current] { color:var(--coral); font-style:italic; }
+      nav#site-nav a[aria-current] { color:var(--coral); }
       nav#site-nav a.button { min-height:0; margin:0; padding:15px 0 2px; border:0; border-radius:0; background:none; box-shadow:none; transform:none; color:var(--coral); font:inherit; letter-spacing:inherit; text-transform:none; }
       nav#site-nav a.button:hover { background:none; box-shadow:none; transform:none; }
       nav#site-nav a.button::after { display:inline; content:"→"; position:static; inset:auto; width:auto; background:none; transform:none; transition:none; }
@@ -498,13 +500,18 @@
       .brand { font-size:19px; letter-spacing:-.02em; }
     }
     @media (max-width:360px) { .brand { font-size:16px; } }
+    /* Mobile only: keep the footer at the bottom of short pages */
+    @media (max-width:760px) {
+      body { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+      footer { margin-top:auto; }
+    }
   </style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="The Latin Leadership Exchange home"><span>The Latin Leadership Exchange</span></a>
+      <a class="brand" href="index.html" aria-label="Latin Americans Westminster home"><span>Latin Americans Westminster</span></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
@@ -516,13 +523,13 @@
   </header>
   <div class="scrim" aria-hidden="true"></div>
   <main id="top" class="event-page">
-    <section class="event-hero"><div class="wrap event-hero-grid"><div><span class="eyebrow">The Latin Leadership Exchange · One-off event</span><h1>A room for the next generation of leaders.</h1><p class="intro d-only">A paid gathering for Latino professionals, allies and organisations to share insight and build meaningful connections around corporate leadership.</p><p class="intro m-only">A paid gathering for Latino professionals, allies and organisations.</p><div class="actions"><a class="button" href="#tickets">Ticket details</a><a class="text-link" style="color:white" href="about.html">About the exchange →</a></div></div><div class="event-meta"><div><span>Date</span><strong>To be announced</strong></div><div><span>Format</span><strong>One-off forum</strong></div><div><span>Venue</span><strong>Parliament, proposed</strong></div><div><span>Admission</span><strong>Paid ticket required</strong></div></div></div></section>
-    <section class="section"><div class="wrap event-layout"><div class="event-copy"><span class="eyebrow">The experience</span><h2>Insight, connection and a clearer view of what comes next.</h2><p>The forum will bring together people with experience of navigating corporate careers and people working to make leadership more accessible. The programme is being developed, with a focus on practical conversations about networks, sponsorship and progression.</p><div class="event-benefits"><article class="event-benefit" data-acc><div data-acc-head><b>01 / PERSPECTIVE</b><h3>Hear career journeys</h3></div><div data-acc-body><p>Explore different routes, challenges and turning points on the way to leadership.</p></div></article><article class="event-benefit" data-acc><div data-acc-head><b>02 / CONNECTION</b><h3>Meet across sectors</h3></div><div data-acc-body><p>Connect with Latino professionals, allies and organisations with shared interests.</p></div></article><article class="event-benefit" data-acc><div data-acc-head><b>03 / PRACTICE</b><h3>Take ideas forward</h3></div><div data-acc-body><p>Discuss practical ways people and employers can widen access to opportunity.</p></div></article><article class="event-benefit" data-acc><div data-acc-head><b>04 / PLACE</b><h3>A distinctive setting</h3></div><div data-acc-body><p>Parliament is being explored as the proposed venue. Details are not yet confirmed.</p></div></article></div></div>
-      <aside class="ticket-panel" id="tickets"><span class="eyebrow">Tickets & booking</span><h2>Be in the room.</h2><div class="price">Price to be announced<small>Ticket types and pricing are being finalised.</small></div><p>Paid admission. Date, programme and venue arrangements are still in development.</p><button class="button" type="button" disabled>Ticket sales opening later</button><a class="text-link" href="mailto:hello@YOURDOMAIN.co.uk?subject=Ticket%20updates%20-%20The%20Latin%20Leadership%20Exchange">Request ticket updates →</a><p class="fine">When sales open, tickets will be available through Eventbrite. No payment is taken at this stage.</p></aside>
+    <section class="event-hero"><div class="wrap event-hero-grid"><div><span class="eyebrow">Latin Americans Westminster · The inaugural event</span><h1>A forum for progression in the corporate world.</h1><p class="intro d-only">The inaugural event will be held at Westminster. It is open to professionals across the corporate world and to those seeking to enter it. Admission is by paid ticket; a Member of the House of Lords serves as our benefactor.</p><p class="intro m-only">Held at Westminster. Admission by paid ticket.</p><div class="actions"><a class="button" href="#tickets">Ticket details</a><a class="text-link" style="color:white" href="about.html">About the organisation →</a></div></div><div class="event-meta"><div><span>Date</span><strong>April 2027</strong></div><div><span>Format</span><strong>Inaugural event</strong></div><div><span>Venue</span><strong>Westminster</strong></div><div><span>Admission</span><strong>Paid ticket required</strong></div></div></div></section>
+    <section class="section"><div class="wrap event-layout"><div class="event-copy"><span class="eyebrow">Programme</span><h2>Insight, connection and a considered view of progression.</h2><p>The inaugural event will bring together professionals at every stage of their careers, with employers, institutions and those working to make progression more accessible. The programme is in development and will focus on networks, sponsorship and progression.</p><div class="event-benefits"><article class="event-benefit" data-acc><div data-acc-head><b>01 / PERSPECTIVE</b><h3>Hear career journeys</h3></div><div data-acc-body><p>Explore different routes, challenges and turning points on the way up the ladder.</p></div></article><article class="event-benefit" data-acc><div data-acc-head><b>02 / CONNECTION</b><h3>Meet across sectors</h3></div><div data-acc-body><p>Connect with people and organisations with shared interests, across levels and sectors.</p></div></article><article class="event-benefit" data-acc><div data-acc-head><b>03 / PRACTICE</b><h3>Take ideas forward</h3></div><div data-acc-body><p>Discuss practical ways people and employers can widen access to opportunity.</p></div></article><article class="event-benefit" data-acc><div data-acc-head><b>04 / PLACE</b><h3>The setting</h3></div><div data-acc-body><p>The inaugural event will be held at Westminster. Further details will be published in due course.</p></div></article></div></div>
+      <aside class="ticket-panel" id="tickets"><span class="eyebrow">Tickets & booking</span><h2>Tickets</h2><div class="price">Price to be announced<small>Ticket types and pricing are being finalised.</small></div><p>Admission is by paid ticket. The programme is to be confirmed.</p><button class="button" type="button" disabled>Ticket sales opening later</button><a class="text-link" href="mailto:hello@YOURDOMAIN.co.uk?subject=Ticket%20updates%20-%20The%20Latin%20Americans%20Westminster">Request ticket updates →</a><p class="fine">When sales open, tickets will be available through Eventbrite. No payment is taken at this stage.</p></aside>
     </div></section>
-    <section class="event-status"><div class="wrap"><div><span class="eyebrow">Event status</span><h2>We’ll publish confirmed details before sales open.</h2></div><div><p>The date, ticket categories, prices, programme and venue arrangements are not final yet. Follow the updates link above to hear when booking is available.</p><a class="text-link" href="get-involved.html">Interested in a partnership instead? →</a></div></div></section>
+    <section class="event-status"><div class="wrap"><div><span class="eyebrow">Event status</span><h2>Confirmed details will be published before ticket sales open.</h2></div><div><p>Ticket categories, prices and programme are not yet final. Requests for updates may be made through the link above.</p><a class="text-link" href="get-involved.html">Enquiries about partnership →</a></div></div></section>
   </main>
-  <footer><div class="wrap foot"><span>© <span id="year">2026</span> The Latin Leadership Exchange</span><span>An independent event in development. No affiliation with or endorsement by the UK Parliament is implied.</span></div></footer>
+  <footer><div class="wrap foot"><span>© <span id="year">2026</span> Latin Americans Westminster</span><span>An independent event in development. No affiliation with or endorsement by the UK Parliament is implied.</span></div></footer>
   <script>
     (() => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
