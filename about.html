@@ -186,7 +186,7 @@
       nav#site-nav a[aria-current] { color:var(--coral); }
       nav#site-nav a.button { min-height:0; margin:0; padding:15px 0 2px; border:0; border-radius:0; background:none; box-shadow:none; transform:none; color:var(--coral); font:inherit; letter-spacing:inherit; text-transform:none; }
       nav#site-nav a.button:hover { background:none; box-shadow:none; transform:none; }
-      nav#site-nav a.button::after { display:inline; content:"→"; position:static; inset:auto; width:auto; background:none; transform:none; transition:none; }
+      nav#site-nav a.button::after { display:inline; content:none; position:static; inset:auto; width:auto; background:none; transform:none; transition:none; }
 
       /* Type + spacing */
       main h1 { margin:14px 0 12px !important; font-size:clamp(38px,11.5vw,48px) !important; line-height:1.02 !important; }
@@ -201,9 +201,9 @@
 
       /* Accordions */
       [data-acc-head] { position:relative; cursor:pointer; padding-right:34px; -webkit-tap-highlight-color:transparent; }
-      [data-acc-head]::after { content:""; position:absolute; right:4px; top:50%; width:8px; height:8px; border-right:1px solid var(--coral); border-bottom:1px solid var(--coral); transform:translateY(-70%) rotate(45deg); transition:transform .3s ease; }
+      [data-acc-head]::after { content:"+"; position:absolute; right:2px; top:50%; transform:translateY(-50%); font:300 24px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; color:var(--coral); transition:transform .3s ease; }
       .section.alt [data-acc-head]::after { border-color:#d7b76a; }
-      [data-acc].open > [data-acc-head]::after { transform:translateY(-30%) rotate(-135deg); }
+      [data-acc].open > [data-acc-head]::after { content:"–"; }
       [data-acc]:not(.open) > [data-acc-body] { display:none; }
       [data-acc].open > [data-acc-body] { animation:accIn .35s ease both; }
       @keyframes accIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
@@ -325,7 +325,7 @@
       .home-page .cta .wrap { gap:12px; }
       .home-page .cta .button { font-size:0; }
       .home-page .cta .button::before { font-size:14px; }
-      .home-page .cta .button::after { content:"→"; position:static; inset:auto; width:auto; background:none; transform:none; font-size:20px; color:var(--coral); margin-left:10px; }
+      .home-page .cta .button::after { content:none; position:static; inset:auto; width:auto; background:none; transform:none; font-size:20px; color:var(--coral); margin-left:10px; }
 
       /* About */
       .about-page .about-hero { padding:52px 0 56px; }
@@ -484,6 +484,65 @@
       body { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
       footer { margin-top:auto; }
     }
+    /* Mobile-only: principles stepper, quote reveal, timeline */
+    .stepper, .about-timeline { display:none; }
+    @media (max-width:760px) {
+      .about-principles { display:none; }
+      .stepper { display:block; position:relative; margin-top:26px; }
+      .stepper-nodes { display:grid; grid-template-columns:repeat(3,1fr); position:relative; z-index:1; }
+      .stepper-nodes button { display:flex; flex-direction:column; align-items:center; gap:10px; padding:0; border:0; background:none; cursor:pointer; font:400 12px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+      .stepper-nodes button i { display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--line); border-radius:50%; background:#fff; font:400 11px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; font-style:normal; letter-spacing:.04em; color:var(--muted); transition:background .4s ease, color .4s ease, border-color .4s ease; }
+      .stepper-nodes button[aria-selected="true"] { color:var(--ink); }
+      .stepper-nodes button[aria-selected="true"] i { background:var(--green); border-color:var(--green); color:#fff; }
+      .stepper-nodes button:focus-visible { outline:2px solid var(--coral); outline-offset:4px; border-radius:4px; }
+      .stepper-track { position:absolute; top:15px; left:calc(100% / 6); right:calc(100% / 6); height:1px; background:var(--line); z-index:0; }
+      .stepper-track span { position:absolute; inset:0; background:var(--coral); transform-origin:left; transform:scaleX(0); transition:transform .6s ease; }
+      .stepper[data-s="1"] .stepper-track span { transform:scaleX(.5); }
+      .stepper[data-s="2"] .stepper-track span { transform:scaleX(1); }
+      .stepper-panels { display:grid; margin-top:26px; min-height:130px; touch-action:pan-y; }
+      .stepper-panel { grid-area:1 / 1; opacity:0; transform:translateX(14px); visibility:hidden; transition:opacity .45s ease, transform .45s ease, visibility 0s .45s; }
+      .stepper-panel.on { opacity:1; transform:none; visibility:visible; transition:opacity .45s ease, transform .45s ease, visibility 0s; }
+      .stepper-panel h3 { margin:0; font:400 26px/1.15 "Palatino Linotype",Palatino,Georgia,serif; letter-spacing:-.01em; color:var(--green); }
+      .stepper-panel p { margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--muted); }
+      .about-quote { position:relative; }
+      .about-quote .w { display:inline-block; opacity:0; transform:translateY(8px); transition:opacity .6s ease, transform .6s ease; transition-delay:calc(var(--i, 0) * 60ms); }
+      .about-quote.in .w { opacity:1; transform:none; }
+      .about-timeline { display:block; padding:44px 0 46px; border-top:1px solid var(--line); }
+      .about-timeline .eyebrow { display:block !important; margin-bottom:22px; }
+      .tl { position:relative; list-style:none; margin:0; padding:0; }
+      .tl::before { content:""; position:absolute; left:4px; top:8px; bottom:8px; width:1px; background:var(--line); }
+      .tl::after { content:""; position:absolute; left:4px; top:8px; bottom:8px; width:1px; background:var(--coral); transform-origin:top; transform:scaleY(0); transition:transform 1.4s ease .3s; }
+      .about-timeline.in .tl::after { transform:scaleY(1); }
+      .tl li { position:relative; padding:0 0 22px 28px; }
+      .tl li:last-child { padding-bottom:0; }
+      .tl li::before { content:""; position:absolute; left:0; top:4px; width:9px; height:9px; border-radius:50%; background:#fff; border:1px solid var(--coral); }
+      .tl li.done::before { background:var(--coral); }
+      .tl b { display:block; font:400 20px/1.2 "Palatino Linotype",Palatino,Georgia,serif; color:var(--green); }
+      .tl span { display:block; margin-top:4px; font-size:14px; color:var(--muted); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stepper-panel, .stepper-track span, .about-quote .w, .tl::after { transition:none !important; }
+    }
+    /* Mobile: show the full 'The reason' text (it opens by default) */
+    @media (max-width:760px) {
+      .about-story [data-acc-body] > p { display:block !important; }
+      .about-story [data-acc-body] .read-more { display:inline-block !important; }
+      .about-story .reason-more > p:not(.m-hide) { display:block !important; }
+    }
+    /* Laptop: The reason shows a short preview and a Read more toggle */
+    .read-more { display:inline-block; margin-top:6px; padding:0 0 3px; border:0; border-bottom:1px solid var(--coral); background:none; font:400 14px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; letter-spacing:.02em; color:var(--coral); cursor:pointer; }
+    .read-more:focus-visible { outline:2px solid var(--coral); outline-offset:3px; }
+    /* Mobile-only: quiet detail rows */
+    .m-index, .m-pair, .m-prog { display:none; }
+    @media (max-width:760px) {
+      .m-hide { display:none !important; }
+      .m-pair { display:block; margin-top:30px; border-top:1px solid var(--line); }
+      .m-pair > div { padding:18px 0 18px; }
+      .m-pair > div + div { border-top:1px solid var(--line); }
+      .m-label { display:block; margin-bottom:10px; font:400 11px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--coral); }
+      .m-line { font:400 19px/1.45 "Palatino Linotype",Palatino,Georgia,serif; color:var(--green); }
+      .m-prog { display:inline-block; margin-top:20px; font:400 14px/1 "Gill Sans","Gill Sans MT","Segoe UI",sans-serif; color:var(--coral); border-bottom:1px solid var(--coral); padding-bottom:3px; }
+    }
   </style>
 </head>
 <body>
@@ -496,16 +555,40 @@
         <a href="index.html">Home</a>
         <a href="about.html" aria-current="page">About</a>
         <a href="event.html">The event</a>
-        <a class="button" href="get-involved.html">Get involved</a>
+        <a class="button" href="get-involved.html">Partnerships</a>
       </nav>
     </div>
   </header>
   <div class="scrim" aria-hidden="true"></div>
   <main id="top" class="about-page">
     <section class="about-hero"><div class="wrap"><div><span class="eyebrow">About the organisation</span><h1>Progression deserves <em>access.</em></h1></div><p class="about-lede m-only">An independent platform for dialogue on careers, progression and leadership in the corporate world.</p></div></section>
-    <section class="section"><div class="wrap about-story" data-acc><div data-acc-head><span class="story-label">The reason</span><h2>Talent is widespread. Opportunity should be equally so.</h2></div><div data-acc-body><p>Career progression is shaped by more than ability alone. Relationships, sponsorship and access to influential forums all bear on outcomes.</p><p>The inaugural event, to be held at Westminster, brings together professionals, employers and institutions to examine practical ways of widening routes into corporate careers.</p><a class="text-link" href="event.html">Explore the event →</a></div></div></section>
-    <section class="section alt"><div class="wrap"><span class="eyebrow">What guides the inaugural event</span><h2>Listen first. Connect with purpose. Leave with action.</h2><div class="about-principles"><article class="about-principle" data-acc><div data-acc-head><b>01 / LISTEN</b><h3>Start with lived experience</h3></div><div data-acc-body><p>Give due weight to first-hand accounts of navigating careers and leadership.</p></div></article><article class="about-principle" data-acc><div data-acc-head><b>02 / CONNECT</b><h3>Build useful relationships</h3></div><div data-acc-body><p>Bring professionals, community organisations and employers into the conversation.</p></div></article><article class="about-principle" data-acc><div data-acc-head><b>03 / ACT</b><h3>Move ideas forward</h3></div><div data-acc-body><p>Turn discussion into practical next steps for people and organisations.</p></div></article></div></div></section>
+    <section class="section"><div class="wrap about-story" data-acc><div data-acc-head><span class="story-label">The reason</span><h2>Talent is widespread. Opportunity should be equally so.</h2></div><div data-acc-body><p>Career progression is shaped by more than ability alone. Relationships, sponsorship and access to influential forums all bear on outcomes.</p><p>The inaugural event, to be held at Westminster, brings together professionals, employers and institutions to examine practical ways of widening routes into corporate careers.</p><div class="reason-more" id="reasonMore"><p>We are hosting the inaugural event because progression in the corporate world is still shaped by who people know, who sponsors them and which rooms they can access, not by ability alone. Bringing those conversations into one room is a practical way to take that gap seriously.</p><p class="m-hide">For people early in their careers, the event offers a clearer view of the routes available and of those who have already travelled them. For people already on the ladder, it offers practical insight into sponsorship, networks and the decisions that shape advancement. For employers and institutions, it is an opportunity to hear directly from the people they want to retain and promote.</p><p>Holding the event at Westminster, with a Member of the House of Lords as our benefactor, gives these conversations a setting that reflects their importance.</p><div class="m-pair"><div><span class="m-label">Who it is for</span><div class="m-line">Early and mid-career professionals, senior leaders, and anyone looking to join the corporate ladder.</div></div><div><span class="m-label">Who is in the room</span><div class="m-line">Senior leaders from Fortune 500 companies, exciting tech start-ups, influential policymakers and our community.</div></div></div><p class="m-hide">The event is open to anyone on the corporate ladder, or looking to join it: early-career professionals, people in middle management, senior leaders and those preparing to enter the corporate world, along with the employers and organisations who support them.</p><p class="m-hide">Expect a fireside chat, a panel discussion, a keynote and time for networking. Catering, photography and video on site, with industry leaders, start-ups, policymakers and our community in one relaxed room.</p><a class="m-prog" href="event.html">See the programme</a></div><button type="button" class="text-link read-more" aria-expanded="false" aria-controls="reasonMore">Read more</button></div></div></section>
+    <section class="section alt"><div class="wrap"><span class="eyebrow">What guides the inaugural event</span><h2>Listen first. Connect with purpose. Leave with action.</h2><div class="stepper" data-s="0">
+<div class="stepper-nodes" role="tablist" aria-label="Principles">
+<button type="button" role="tab" aria-selected="true" data-s="0"><i>01</i>Listen</button>
+<button type="button" role="tab" aria-selected="false" data-s="1"><i>02</i>Connect</button>
+<button type="button" role="tab" aria-selected="false" data-s="2"><i>03</i>Act</button>
+</div>
+<div class="stepper-track" aria-hidden="true"><span></span></div>
+<div class="stepper-panels">
+<div class="stepper-panel on"><h3>Start with lived experience</h3><p>Give due weight to first-hand accounts of navigating careers and leadership.</p></div>
+<div class="stepper-panel"><h3>Build useful relationships</h3><p>Bring professionals, community organisations and employers into the conversation.</p></div>
+<div class="stepper-panel"><h3>Move ideas forward</h3><p>Turn discussion into practical next steps for people and organisations.</p></div>
+</div>
+</div>
+<div class="about-principles"><article class="about-principle" data-acc><div data-acc-head><b>01 / LISTEN</b><h3>Start with lived experience</h3></div><div data-acc-body><p>Give due weight to first-hand accounts of navigating careers and leadership.</p></div></article><article class="about-principle" data-acc><div data-acc-head><b>02 / CONNECT</b><h3>Build useful relationships</h3></div><div data-acc-body><p>Bring professionals, community organisations and employers into the conversation.</p></div></article><article class="about-principle" data-acc><div data-acc-head><b>03 / ACT</b><h3>Move ideas forward</h3></div><div data-acc-body><p>Turn discussion into practical next steps for people and organisations.</p></div></article></div></div></section>
     <section class="section"><div class="wrap"><blockquote class="about-quote">“Make progression easier to see, and easier to reach.”</blockquote><div class="about-story" data-acc><div data-acc-head><span class="story-label">Status of planning</span><h2>Shaped with the people it is meant to serve.</h2></div><div data-acc-body><p>The inaugural event is at an early stage of planning. Its programme and partnerships are in development, and we welcome perspectives from professionals at every stage, charities, community groups and employers.</p><a class="button" href="get-involved.html">How to get involved</a></div></div></div></section>
+    <section class="about-timeline" aria-label="Where we are">
+      <div class="wrap">
+        <span class="eyebrow">Where we are</span>
+        <ol class="tl">
+          <li><b>Planning</b><span>Planning is under way</span></li>
+          <li class="done"><b>In development</b><span>Programme and partnerships</span></li>
+          <li><b>To be announced</b><span>Ticket sales</span></li>
+          <li><b>April 2027</b><span>The inaugural event at Westminster</span></li>
+        </ol>
+      </div>
+    </section>
   </main>
   <footer><div class="wrap foot"><span>© <span id="year">2026</span> Latin Americans Westminster</span><span>An independent event in development. No affiliation with or endorsement by the UK Parliament is implied.</span></div></footer>
   <script>
@@ -574,6 +657,65 @@
       mq.addEventListener('change', sync);
       window.addEventListener('hashchange', openHash);
       sync(); openHash();
+    })();
+  </script>
+  <script>
+    (() => {
+      const mq = window.matchMedia('(max-width:760px)');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Principles stepper
+      const stepper = document.querySelector('.stepper');
+      const tabs = [...stepper.querySelectorAll('[role="tab"]')];
+      const panels = [...stepper.querySelectorAll('.stepper-panel')];
+      let cur = 0;
+      const showStep = i => {
+        cur = (i + panels.length) % panels.length;
+        stepper.dataset.s = String(cur);
+        tabs.forEach((t, n) => t.setAttribute('aria-selected', String(n === cur)));
+        panels.forEach((p, n) => p.classList.toggle('on', n === cur));
+      };
+      tabs.forEach((t, i) => t.addEventListener('click', () => showStep(i)));
+      const area = stepper.querySelector('.stepper-panels');
+      let startX = null;
+      area.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      area.addEventListener('touchend', e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) showStep(cur + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      // Quote: reveal word by word as it scrolls into view (mobile only)
+      const quote = document.querySelector('.about-quote');
+      const timeline = document.querySelector('.about-timeline');
+      const watch = (el) => {
+        if (!('IntersectionObserver' in window) || reduce) { el.classList.add('in'); return; }
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => { if (en.isIntersecting) { el.classList.add('in'); io.unobserve(el); } });
+        }, { threshold: 0.3 });
+        io.observe(el);
+      };
+      if (mq.matches) {
+        const words = quote.textContent.trim().split(/\s+/);
+        quote.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+        watch(quote);
+        watch(timeline);
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const btn = document.querySelector('.read-more');
+      const more = document.getElementById('reasonMore');
+      let open = false;
+      const apply = () => {
+        more.hidden = !open;
+        btn.textContent = open ? 'Read less' : 'Read more';
+        btn.setAttribute('aria-expanded', String(open));
+      };
+      btn.addEventListener('click', () => { open = !open; apply(); });
+      apply();
     })();
   </script>
 </body>
